@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetakali Siril Sanjeev — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --cream: #f5f0e8;
+    --gold: #c8972a;
+    --gold-light: #e8c86a;
+    --rust: #8b3a1c;
+    --sage: #4a6741;
+    --paper: #ede8dc;
+    --muted: #7a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,151,42,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(200,151,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em { font-style: italic; color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-intro {
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  section {
+    padding: 6rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--rust); }
+
+  .section-rule {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid rgba(200,151,42,0.2);
+    border-radius: 2px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(26,18,9,0.08);
+  }
+
+  .card-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 2px 0 0 2px;
+  }
+
+  .card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  .card .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  .philosophy-quote {
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+
+  .resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .resume-grid { grid-template-columns: 1fr; } }
+
+  .resume-item {
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 1px solid rgba(200,151,42,0.15);
+    border-radius: 2px;
+  }
+
+  .resume-item h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .resume-item p, .resume-item li { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .resume-item ul { padding-left: 1.2rem; }
+
+  .wip-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(200,151,42,0.15);
+  }
+
+  .wip-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem;
+    font-weight: 300;
+    color: rgba(200,151,42,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .ref-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 1px solid rgba(200,151,42,0.15);
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    transition: transform 0.3s;
+  }
+
+  .ref-card:hover { transform: translateX(6px); }
+
+  .ref-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    display: grid;
+    place-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .ref-info h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .ref-info p { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+  .originality-box {
+    background: linear-gradient(135deg, var(--ink) 0%, #2d1f0e 100%);
+    color: var(--cream);
+    padding: 3rem;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .originality-box::before {
+    content: '©';
+    position: absolute;
+    right: 2rem; top: -1rem;
+    font-size: 10rem;
+    color: rgba(200,151,42,0.1);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .originality-box p { font-size: 1rem; line-height: 1.8; opacity: 0.85; }
+  .originality-box strong { color: var(--gold-light); }
+
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(200,151,42,0.2);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .full-rule {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,151,42,0.3), transparent);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">T. Siril Sanjeev</div>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#progress">Progress</a></li>
+    <li><a href="#academic">Academic</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-decoration"></div>
+  <div>
+    <p class="hero-label">Academic Portfolio — Computer Science</p>
+    <h1 class="hero-name">Tetakali<br><em>Siril Sanjeev</em></h1>
+    <p class="hero-subtitle">B.Tech · First Year · 2024–2025</p>
+    <div class="hero-divider"></div>
+    <p class="hero-intro">A curated collection of academic work, personal philosophy, and professional development — documenting the beginning of a Computer Science engineering journey.</p>
+  </div>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="originality">
+  <p class="section-tag">§ 01</p>
+  <h2 class="section-title">Statement of <em>Originality</em></h2>
+  <div class="section-rule"></div>
+  <div class="originality-box">
+    <p>
+      All materials contained within this portfolio — including written work, reflections, academic submissions, and any other content — are the <strong>original work of Tetakali Siril Sanjeev</strong>, unless otherwise explicitly cited and credited.
+      <br><br>
+      This portfolio is intended for academic review purposes only. <strong>No portion of this portfolio may be reproduced, copied, or distributed</strong> without the express written permission of the author.
+      <br><br>
+      Any collaborative work included herein has been clearly noted with appropriate acknowledgement of contributors.
+    </p>
+  </div>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="philosophy">
+  <p class="section-tag">§ 02</p>
+  <h2 class="section-title">Work <em>Philosophy</em></h2>
+  <div class="section-rule"></div>
+  <div class="philosophy-quote">
+    "I believe that every line of code is a decision — and good decisions come from curiosity, patience, and the willingness to understand before you build."
+  </div>
+  <p style="color: var(--muted); font-size: 1rem; max-width: 640px;">
+    As a first-year B.Tech Computer Science student, I approach every problem with a builder's mindset. I believe that strong fundamentals — logic, mathematics, and structured thinking — are the foundation of great software. My goal is not just to write code that works, but to write code that is clean, purposeful, and built to last. I value curiosity over shortcuts and depth over speed.
+  </p>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="resume">
+  <p class="section-tag">§ 03</p>
+  <h2 class="section-title"><em>Resume</em> Overview</h2>
+  <div class="section-rule"></div>
+  <div class="resume-grid">
+    <div class="resume-item">
+      <h4>Education</h4>
+      <p><strong>B.Tech — Computer Science</strong></p>
+      <p style="margin-top:0.3rem;">2024 – Present</p>
+      <p style="margin-top:0.75rem;"><strong>Higher Secondary (12th)</strong></p>
+      <p>Completed 2024</p>
+    </div>
+    <div class="resume-item">
+      <h4>Technical Skills</h4>
+      <ul>
+        <li>C Programming</li>
+        <li>Python (Basics)</li>
+        <li>Data Structures</li>
+        <li>Digital Logic Design</li>
+        <li>Problem Solving</li>
+        <li>Linux Fundamentals</li>
+      </ul>
+    </div>
+    <div class="resume-item">
+      <h4>Languages</h4>
+      <ul>
+        <li>English — Proficient</li>
+        <li>Telugu — Native</li>
+        <li>Hindi — Conversational</li>
+      </ul>
+    </div>
+    <div class="resume-item">
+      <h4>Interests & Activities</h4>
+      <ul>
+        <li>Competitive Programming</li>
+        <li>Open Source Exploration</li>
+        <li>Technology Trends</li>
+        <li>Algorithm Design</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="work">
+  <p class="section-tag">§ 04</p>
+  <h2 class="section-title">Work <em>Samples</em></h2>
+  <div class="section-rule"></div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="tag">Lab Assignment — C</span>
+    <h3>Pattern Programs & Number Series</h3>
+    <p>Engineered a comprehensive suite of pattern-printing algorithms and mathematical series in C — demonstrating mastery of nested loop structures, conditional branching, and algorithmic thinking from first principles.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="tag">Programming Assignment — C</span>
+    <h3>Matrix Operations Program</h3>
+    <p>Designed and implemented a fully modular, menu-driven matrix computation engine in C — supporting addition, subtraction, multiplication, and transposition on dynamic user-defined matrices, with clean separation of logic across functions.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="tag">Mini Project — C</span>
+    <h3>Student Record System using Structures</h3>
+    <p>Architected a structured data management system in C capable of storing, retrieving, searching, and sorting student records — leveraging C structures and array-based storage to simulate real-world database operations.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="tag">Self-Initiated — Python</span>
+    <h3>Number System Converter</h3>
+    <p>Independently developed a multi-base number conversion tool in Python — seamlessly translating values across binary, octal, decimal, and hexadecimal systems, bridging theoretical Digital Electronics knowledge with hands-on programming practice.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <span class="tag">Lab Report</span>
+    <h3>Logic Gates Simulation — Digital Electronics</h3>
+    <p>Produced a rigorous lab report documenting the behaviour of all seven fundamental logic gates — combining hardware verification, truth table analysis, and simulation results into a cohesive technical document that bridges circuit theory and digital design.</p>
+  </div>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="progress">
+  <p class="section-tag">§ 05</p>
+  <h2 class="section-title">Works in <em>Progress</em></h2>
+  <div class="section-rule"></div>
+
+  <div class="wip-item">
+    <span class="wip-num">01</span>
+    <div>
+      <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Library Management System — C</h3>
+      <p style="color:var(--muted); font-size:0.95rem;">Currently building a file-based library management system in C that supports adding, searching, and deleting book records — applying data structures and file I/O concepts from coursework.</p>
+    </div>
+  </div>
+
+  <div class="wip-item">
+    <span class="wip-num">02</span>
+    <div>
+      <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Learning Data Structures — Self Study</h3>
+      <p style="color:var(--muted); font-size:0.95rem;">Working through linked lists, stacks, and queues ahead of the Year 2 curriculum — implementing each structure from scratch in C with documented code and test cases.</p>
+    </div>
+  </div>
+
+  <div class="wip-item" style="border-bottom:none;">
+    <span class="wip-num">03</span>
+    <div>
+      <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">CS Concept Journal</h3>
+      <p style="color:var(--muted); font-size:0.95rem;">An ongoing personal journal documenting weekly learnings — covering topics like memory management, logic gates, number systems, and programming patterns encountered during the B.Tech programme.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="academic">
+  <p class="section-tag">§ 06</p>
+  <h2 class="section-title">Academic Plan <em>of Study</em></h2>
+  <div class="section-rule"></div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--sage);"></div>
+    <span class="tag" style="color:var(--sage); border-color:var(--sage);">Current — Year 1</span>
+    <h3>Semester 1 & 2 Subjects</h3>
+    <p>Engineering Mathematics · Engineering Physics · Engineering Chemistry · English Communication · Basic Electrical Engineering · Programming in C · Environmental Science · Engineering Drawing</p>
+  </div>
+
+  <div class="card">
+    <div class="card-accent" style="background:var(--muted);"></div>
+    <span class="tag" style="color:var(--muted); border-color:var(--muted);">Upcoming — Year 2</span>
+    <h3>Planned Core Subjects</h3>
+    <p>Data Structures & Algorithms · Digital Electronics · Object-Oriented Programming · Discrete Mathematics · Computer Organization · Database Management Systems</p>
+  </div>
+
+  <p style="color:var(--muted); font-size:0.9rem; font-style:italic; margin-top:1.5rem;">
+    * Full transcript available upon request. Currently maintaining consistent attendance and academic progress in all subjects.
+  </p>
+</section>
+
+<div class="full-rule"></div>
+
+<section id="references">
+  <p class="section-tag">§ 07</p>
+  <h2 class="section-title"><em>References</em></h2>
+  <div class="section-rule"></div>
+  <p style="color:var(--muted); font-size:0.95rem; margin-bottom:2rem; font-style:italic;">The following individuals can speak to my academic character, work ethic, and commitment to learning.</p>
+
+  <div class="ref-card">
+    <div class="ref-avatar">CP</div>
+    <div class="ref-info">
+      <h4>C Programming Professor</h4>
+      <p>B.Tech Programme · Programming in C Instructor</p>
+    </div>
+  </div>
+
+  <div class="ref-card">
+    <div class="ref-avatar">CM</div>
+    <div class="ref-info">
+      <h4>Class Mentor / Faculty Advisor</h4>
+      <p>Department of Computer Science · First Year Coordinator</p>
+    </div>
+  </div>
+
+  <div class="ref-card">
+    <div class="ref-avatar">HS</div>
+    <div class="ref-info">
+      <h4>Higher Secondary School Teacher</h4>
+      <p>Previous Academic Institution · Computer Science & Mathematics</p>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:0.85rem; font-style:italic; margin-top:1.5rem;">
+    * Full contact details available upon request and with permission of each reference.
+  </p>
+</section>
+
+<footer>
+  <p>© 2025 Tetakali Siril Sanjeev &nbsp;·&nbsp; CS Portfolio &nbsp;·&nbsp; B.Tech First Year &nbsp;·&nbsp; All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
